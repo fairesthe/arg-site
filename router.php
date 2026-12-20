@@ -43,7 +43,18 @@ if (in_array($base, $unauthorizedRoutes, true)) {
 }
 
 $file = __DIR__ . $uri;
-if ($uri !== '/' && (is_file($file) || is_dir($file))) {
+if ($uri !== '/' && is_dir($file)) {
+  if (is_file($file . '/index.html')) {
+    header('Content-Type: text/html; charset=utf-8');
+    readfile($file . '/index.html');
+    return true;
+  }
+  if (is_file($file . '/index.php')) {
+    require $file . '/index.php';
+    return true;
+  }
+}
+if ($uri !== '/' && is_file($file)) {
   return false;
 }
 if ($uri === '/') {
